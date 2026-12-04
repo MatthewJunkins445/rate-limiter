@@ -47,7 +47,3 @@ Run `python -B -m unittest -v` from this folder. The suite exercises real loopba
 | Live local Ollama smoke test | `llama3.2:3b` returned `READY`. In the final warm run, generation took 199 ms and replay took 16 ms. A changed prompt using the same ID returned `409`. |
 
 Timings are observations from local runs. The live test verified generation and replay. Throttling and deadline behavior were verified with local test fixtures.
-
-## Prototype boundaries
-
-Counters and recent request IDs reset when the process restarts. Chat responses are non-streaming. The socket treats a TCP write half-close as a disconnect, so demo clients should keep both directions open while awaiting a response. An Ollama request may stay active after a client disconnects while the adapter waits for upstream I/O to finish or time out. Hosted-provider quotas, token budgets, and multi-process enforcement are outside this prototype.
